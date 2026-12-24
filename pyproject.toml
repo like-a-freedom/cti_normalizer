@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cti-normalizer"
+version = "0.2.0"
+description = "Normalize threat actor and malware names to canonical names"
+readme = "readme.md"
+license = "MIT"
+requires-python = ">=3.15"
+dependencies = [
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+    "rapidfuzz==4.0.1",
+    "ujson==6.1.0",
+]
+
+[tool.setuptools]
+py-modules = ["downloader", "extractor", "models", "normalizer", "paths"]
+packages = ["data"]
+
+[tool.setuptools.package-data]
+data = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=normalizer --cov=extractor --cov=models --cov=downloader --cov=paths --cov-report=term-missing --cov-fail-under=90"
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
